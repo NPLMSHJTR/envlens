@@ -1,5 +1,7 @@
 # envlens
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 **Your `.env.example` is a promise. `envlens` checks whether your code, your local
 env file, and your deployment manifests actually keep it.**
 
@@ -24,6 +26,16 @@ WARNING unused-in-code (1) — declared in the example file but no scanned sourc
 
 13 errors · 5 warnings · 0 info
 5 files scanned (Python 1, TypeScript 1, Ruby 1, Rust 1, Go 1)
+```
+
+## Workflow
+
+```mermaid
+flowchart LR
+    A["1. Scan 4 Sources<br/>(Code AST/Regex + .env.example + .env + Compose/K8s)"] --> B["2. Audit 9 Contract Rules<br/>(envlens check . / --format github)"]
+    B -->|Missing keys in example| C["3. Generate or Patch Contract<br/>(envlens init / envlens fix)"]
+    B -->|Investigate single key| D["Trace Key End-to-End<br/>(envlens explain KEY)"]
+    C --> B
 ```
 
 ## Why this exists
